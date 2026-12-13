@@ -1,0 +1,202 @@
+
+@import "tailwindcss";
+
+/* ========================================
+   ABDUL HAMID PORTFOLIO
+   Global Design System
+======================================== */
+
+/* Tailwind custom theme */
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+
+  --color-background: #090a12;
+  --color-surface: #111321;
+  --color-surface-light: #191c2d;
+
+  --color-primary: #8b5cf6;
+  --color-secondary: #22d3ee;
+
+  --color-text-primary: #f5f5f7;
+  --color-text-secondary: #a5a6b5;
+  --color-border: #25283a;
+}
+
+/* Theme variables */
+:root {
+  color-scheme: dark;
+
+  --bg-primary: #090a12;
+  --bg-secondary: #111321;
+  --bg-card: rgba(255, 255, 255, 0.035);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #a5a6b5;
+
+  --accent-primary: #8b5cf6;
+  --accent-secondary: #22d3ee;
+
+  --border-color: rgba(255, 255, 255, 0.09);
+
+  --gradient-main: linear-gradient(
+    135deg,
+    #8b5cf6 0%,
+    #6366f1 50%,
+    #22d3ee 100%
+  );
+}
+
+/* Light theme foundation */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-primary: #f6f7fb;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(0, 0, 0, 0.035);
+
+  --text-primary: #171827;
+  --text-secondary: #646779;
+
+  --border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Base reset - compatible with Tailwind v4 */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+  }
+}
+
+/* HTML */
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 90px;
+}
+
+/* Body */
+body {
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+
+  overflow-x: hidden;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* Links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Images */
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Selection */
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+  color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #45405f;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+/* Reusable gradient text */
+.gradient-text {
+  background: var(--gradient-main);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Reusable glass effect */
+.glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Reusable glow */
+.glow-purple {
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.18);
+}
+
+/* Keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-secondary);
+  outline-offset: 4px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
