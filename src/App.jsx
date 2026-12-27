@@ -1,140 +1,100 @@
-
-import { useEffect, useState } from 'react'
-
-import Navbar from './components/Navbar'
-import IntroLoader from './components/IntroLoader'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
+import { gsap, ScrollTrigger, initScroll, lockScroll, unlockScroll, reducedMotion } from './lib/scroll'
+import Loader from './components/Loader'
+import Cursor from './components/Cursor'
+import Nav from './components/Nav'
 import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Experience from './components/Experience'
+import Projects from './components/Projects'
+import Contact from './components/Contact'
+import Terminal from './components/Terminal'
+import Wall from './components/Wall'
+import XRay from './components/XRay'
+import CaseStudy from './components/CaseStudy'
 
-import useLenis from './hooks/useLenis'
+export default function App() {
+  const [intro] = useState(() => !sessionStorage.getItem('ah-intro'))
+  const [ready, setReady] = useState(!intro)
+  const [loading, setLoading] = useState(intro)
+  const [term, setTerm] = useState(false)
+  const [project, setProject] = useState(null)
+  const [xray, setXray] = useState(false)
+  const toggleXray = useCallback(() => setXray((v) => !v), [])
 
-const sections = [
-  {
-    id: 'about',
-    number: '01',
-    title: 'About Me',
-    description:
-      'A little about who I am, how I work and what drives me as a developer.',
-  },
-  {
-    id: 'skills',
-    number: '02',
-    title: 'Skills & Technologies',
-    description:
-      'The languages, frameworks and tools I use to build digital products.',
-  },
-  {
-    id: 'experience',
-    number: '03',
-    title: 'Experience',
-    description:
-      'My professional journey and experience at Verraxis Technology.',
-  },
-  {
-    id: 'projects',
-    number: '04',
-    title: 'Featured Projects',
-    description:
-      'A closer look at the products and applications I have worked on.',
-  },
-  {
-    id: 'contact',
-    number: '05',
-    title: 'Get In Touch',
-    description:
-      "Have an interesting opportunity or project? Let's connect.",
-  },
-]
+  useEffect(() => initScroll(), [])
 
-function App() {
-  const lenisRef = useLenis()
-
-  const [theme, setTheme] = useState('dark')
-  const [introComplete, setIntroComplete] = useState(false)
-
-  // Apply selected theme
+  // Fonts change layout; re-measure every ScrollTrigger once they have loaded.
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
-
-  // Toggle theme
-  const handleToggleTheme = () => {
-    setTheme((currentTheme) =>
-      currentTheme === 'dark' ? 'light' : 'dark'
-    )
-  }
-
-  // Smooth navigation
-  const handleNavigate = (id) => {
-    const target = document.getElementById(id)
-
-    if (target && lenisRef.current) {
-      lenisRef.current.scrollTo(target)
+    // Pinned sections must be measured first, or every trigger below them is off by the pin length.
+    const remeasure = () => {
+      ScrollTrigger.sort()
+      ScrollTrigger.refresh()
     }
-  }
+    remeasure()
+    document.fonts?.ready.then(remeasure)
+    const t = setTimeout(remeasure, 3200)
+    return () => clearTimeout(t)
+  }, [])
 
-  // Complete introduction
-  const handleIntroComplete = () => {
-    setIntroComplete(true)
-  }
+  // Each scene dims and recedes slightly as the next one rises over it.
+  useLayoutEffect(() => {
+    if (reducedMotion()) return
+    const ctx = gsap.context(() => {
+      document.querySelectorAll('[data-cover]').forEach((sec) => {
+        const inner = sec.previousElementSibling?.querySelector('.scene-inner')
+        if (!inner) return
+        gsap.to(inner, {
+          scale: 0.94, opacity: 0.45, ease: 'none', transformOrigin: '50% 100%',
+          scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 15%', scrub: true },
+        })
+      })
+    })
+    return () => ctx.revert()
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setProject(null)
+        setTerm((v) => !v)
+      } else if (e.key === 'Escape') setTerm(false)
+      else if (e.key.toLowerCase() === 'x' && !e.altKey && !e.repeat && !e.target.closest?.('input, textarea, select, [role="dialog"]')) toggleXray()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [toggleXray])
+
+  useEffect(() => {
+    term ? lockScroll() : !project && unlockScroll()
+  }, [term, project])
+
+  const openTerm = useCallback(() => setTerm(true), [])
+  const closeTerm = useCallback(() => setTerm(false), [])
+  const openProject = useCallback((id) => setProject(id), [])
+  const closeProject = useCallback(() => setProject(null), [])
 
   return (
-    <div className="site-wrapper">
-
-      {/* Cinematic intro */}
-      {!introComplete && (
-        <IntroLoader onComplete={handleIntroComplete} />
-      )}
-
-      {/* Main navigation */}
-      <Navbar
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        onNavigate={handleNavigate}
-      />
-
+    <>
+      <a className="skip" href="#about">Skip to content</a>
+      {loading && <Loader onReady={() => setReady(true)} onGone={() => setLoading(false)} />}
+      <Cursor />
+      <Nav onTerminal={openTerm} ready={ready} xray={xray} onXray={toggleXray} />
       <main>
-
-        {/* Hero section */}
-        <Hero onNavigate={handleNavigate} />
-
-        {/* Remaining portfolio sections */}
-        <div className="portfolio-content">
-
-          {sections.map((section) => (
-            <section
-              key={section.id}
-              id={section.id}
-              className="portfolio-section"
-            >
-              <p className="section-label">
-                SECTION {section.number}
-              </p>
-
-              <h2 className="section-heading">
-                {section.title}
-                <span className="gradient-text">.</span>
-              </h2>
-
-              <p className="section-description">
-                {section.description}
-              </p>
-            </section>
-          ))}
-
-        </div>
+        <Hero ready={ready} onTerminal={openTerm} />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects onOpen={openProject} />
+        <Wall />
       </main>
-
-      {/* Footer */}
-      <footer className="portfolio-footer">
-        <p>
-          Designed & developed by Abdul Hamid Sayyed.
-        </p>
-
-        <span>© {new Date().getFullYear()}</span>
-      </footer>
-
-    </div>
+      <Contact onTerminal={openTerm} />
+      <XRay on={xray} />
+      <Terminal open={term} onClose={closeTerm} onOpenProject={openProject} onXray={toggleXray} />
+      <AnimatePresence>{project && <CaseStudy key={project} id={project} onClose={closeProject} />}</AnimatePresence>
+    </>
   )
 }
-
-export default App
