@@ -1,0 +1,35 @@
+/* ============ Opening night ============ */
+.hero { --stage: 64%; }
+.hero-name { padding-bottom: 17svh; }
+.hero-layer { align-items: center; }
+.hero-layer.base { color: rgba(242, 240, 234, 0.2); }
+.hero-layer.mirror { transform: scaleY(-1); transform-origin: 50% 100%; margin-bottom: -20px; color: var(--ivory); opacity: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0, transparent 48%); mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0, transparent 48%); transition: opacity 1.4s ease 0.3s; }
+.hero.landed .hero-layer.mirror { opacity: 0.17; }
+/* A fixed stage wash keeps the whole name bright; the follow spot adds a hotter pool that tracks the cursor. */
+.hero .hero-layer.lit { -webkit-mask-image: radial-gradient(circle min(26vw, 340px) at var(--lx) var(--ly), #000 0, #000 35%, transparent 100%), radial-gradient(ellipse 62% 85% at 50% 45%, rgba(0, 0, 0, 0.82) 0, rgba(0, 0, 0, 0.66) 55%, rgba(0, 0, 0, 0.28) 100%); mask-image: radial-gradient(circle min(26vw, 340px) at var(--lx) var(--ly), #000 0, #000 35%, transparent 100%), radial-gradient(ellipse 62% 85% at 50% 45%, rgba(0, 0, 0, 0.82) 0, rgba(0, 0, 0, 0.66) 55%, rgba(0, 0, 0, 0.28) 100%); }
+.hero.static .hero-layer.lit { -webkit-mask-image: none; mask-image: none; }
+/* the follow spot snaps on once the name has arrived */
+.hero.landed .hero-layer.lit { animation: spot-on 0.7s linear both; }
+@keyframes spot-on { 0% { opacity: 0; } 12% { opacity: 0.85; } 22% { opacity: 0.15; } 38% { opacity: 1; } 50% { opacity: 0.55; } 100% { opacity: 1; } }
+
+.stage-floor { position: absolute; left: 0; right: 0; top: var(--stage); bottom: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 46% 17% at 50% 0, rgba(242, 240, 234, 0.2), transparent 72%), radial-gradient(ellipse 70% 40% at 50% 0, rgba(139, 124, 255, 0.14), transparent 70%), linear-gradient(to bottom, rgba(38, 38, 46, 0.55), rgba(9, 9, 11, 0.95) 45%); }
+.stage-floor::before { content: ''; position: absolute; left: 4%; right: 4%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(143, 220, 225, 0.55) 22%, #fff 50%, rgba(139, 124, 255, 0.6) 78%, transparent); box-shadow: 0 0 24px 2px rgba(190, 210, 255, 0.35); }
+
+.stage-beam { position: absolute; top: -12%; width: 46vw; height: 92%; z-index: -1; pointer-events: none; transform-origin: 50% 0; will-change: transform; background: conic-gradient(from 165deg at 50% 0, transparent 0, rgba(var(--c), 0.13) 15deg, transparent 30deg); -webkit-mask-image: linear-gradient(#000, transparent 92%); mask-image: linear-gradient(#000, transparent 92%); animation: sweep 11s ease-in-out infinite alternate; }
+.stage-beam.l { --c: 143, 220, 225; left: -14vw; --from: -44deg; --to: -22deg; }
+.stage-beam.r { --c: 139, 124, 255; right: -14vw; --from: 44deg; --to: 22deg; animation-delay: -5s; }
+@keyframes sweep { from { transform: rotate(var(--from)); } to { transform: rotate(var(--to)); } }
+
+.stage-crowd { position: absolute; left: 0; width: 100%; z-index: 2; pointer-events: none; }
+.hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 24%; z-index: 2; pointer-events: none; background: linear-gradient(transparent, rgba(8, 8, 10, 0.86) 72%); }
+.hero-foot { z-index: 3; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.9); }
+.hero-foot .btn.ghost { background: rgba(10, 10, 12, 0.6); }
+.hero-foot .btn.ghost:hover { background: var(--ivory); }
+
+.stage-tip { position: absolute; left: 0; top: 0; z-index: 6; width: min(270px, calc(100% - 16px)); padding: 14px 16px; border-radius: 14px; background: rgba(242, 240, 234, 0.96); color: var(--ink); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s, visibility 0.25s; }
+.stage-tip.show { opacity: 1; visibility: visible; }
+.stage-tip p { font: 600 0.98rem/1.35 var(--display); overflow-wrap: anywhere; }
+.stage-tip small { display: block; margin-top: 6px; color: var(--mute-l); text-transform: none; }
+
+@media (max-width: 640px) { .hero-name { padding-bottom: 13svh; } .hero::after { height: 34%; } .stage-beam { width: 90vw; } }
+@media (prefers-reduced-motion: reduce) { .hero-layer.mirror { opacity: 0.17; } .stage-beam { animation: none; transform: rotate(var(--to)); } .hero.landed .hero-layer.lit { animation: none; } }

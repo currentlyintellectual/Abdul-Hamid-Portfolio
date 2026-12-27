@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /wall/{note} {
+      // Visitors only ever see notes you have approved.
+      allow read: if resource.data.approved == true;
+      // Visitors can add a small, unapproved note and nothing else.
+      allow create: if request.resource.data.keys().hasOnly(['name', 'message', 'color', 'approved', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 30
+        && request.resource.data.message is string
+        && request.resource.data.message.size() >= 1 && request.resource.data.message.size() <= 140
+        && request.resource.data.color in [0, 1, 2, 3]
+        && request.resource.data.approved == false
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}
