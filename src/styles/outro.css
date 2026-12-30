@@ -1,0 +1,71 @@
+/* ============ Outro: lifted sheet, link rows, signature ============ */
+.scene.wall { z-index: 4; border-radius: var(--rad); box-shadow: 0 34px 60px -12px rgba(0, 0, 0, 0.75); }
+.scene.contact { z-index: 1; margin-top: calc(var(--rad) * -1); border-radius: 0; padding: calc(var(--rad) + clamp(48px, 7vw, 110px)) 0 28px; overflow: hidden; }
+.ct-under { will-change: transform; }
+.ct-shade { position: absolute; left: 0; right: 0; top: 0; height: 45%; z-index: 3; pointer-events: none; opacity: 0; background: linear-gradient(#000, transparent); }
+.contact .sec-head { margin-bottom: clamp(36px, 5vw, 72px); }
+.contact .ct-title { font-size: clamp(3.2rem, 9.4vw, 10.5rem); line-height: 0.95; letter-spacing: -0.025em; }
+
+.ct-links { margin-top: clamp(36px, 6vw, 80px); border-top: 1px solid var(--line); }
+.ct-link { overflow: hidden; border-bottom: 1px solid var(--line); }
+.ct-link-in { position: relative; isolation: isolate; }
+.ct-link-in::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tint); transform: scaleY(0); transform-origin: bottom; transition: transform 0.55s var(--ease); }
+.ct-link a { display: grid; grid-template-columns: 3.5em minmax(0, auto) minmax(0, 1fr) auto auto; align-items: center; gap: clamp(12px, 2.4vw, 36px); padding: clamp(18px, 2.6vw, 34px) clamp(8px, 2vw, 28px); transition: color 0.35s; }
+.ct-link small { color: var(--mute); transition: color 0.35s; }
+.ct-link b { font: 600 clamp(2rem, 6vw, 6rem)/1 var(--display); font-stretch: 82%; letter-spacing: -0.03em; text-transform: uppercase; transition: transform 0.55s var(--ease); }
+.ct-note { justify-self: end; font: 400 13px var(--mono); color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; transition: color 0.35s; }
+.ct-icon { display: grid; place-items: center; width: clamp(44px, 5vw, 76px); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); font-size: clamp(18px, 2vw, 30px); font-style: normal; transition: background 0.35s, color 0.35s, border-color 0.35s, transform 0.6s var(--ease); }
+.ct-link em { font: 400 clamp(1.4rem, 3vw, 3rem)/1 var(--body); font-style: normal; transition: transform 0.45s var(--ease); }
+.ct-link-in:hover::before, .ct-link-in:focus-within::before { transform: scaleY(1); transform-origin: top; }
+.ct-link-in:hover a, .ct-link-in:focus-within a, .ct-link-in:hover small, .ct-link-in:focus-within small, .ct-link-in:hover .ct-note, .ct-link-in:focus-within .ct-note { color: var(--ink); }
+.ct-link-in:hover b, .ct-link-in:focus-within b { transform: translateX(clamp(6px, 1.6vw, 26px)); }
+.ct-link-in:hover .ct-icon, .ct-link-in:focus-within .ct-icon { background: var(--ink); color: var(--ivory); border-color: var(--ink); transform: rotate(-12deg) scale(1.1); }
+.ct-link-in:hover em, .ct-link-in:focus-within em { transform: translate(6px, -6px); }
+.ct-link a:focus-visible { outline-color: var(--ink); outline-offset: -6px; }
+.ct-copy { position: absolute; top: 50%; right: clamp(150px, 15vw, 240px); translate: 0 -50%; padding: 8px 14px; border-radius: 999px; border: 1px solid currentColor; font: 500 12px var(--mono); color: var(--ivory); transition: background 0.3s, color 0.3s; }
+.ct-link-in:hover .ct-copy, .ct-link-in:focus-within .ct-copy { color: var(--ink); }
+.ct-link-in .ct-copy:hover { background: var(--ink); color: var(--ivory); }
+.ct-link:first-child .ct-note { margin-right: 90px; }
+
+.sign { margin: clamp(56px, 8vw, 120px) 0 0 auto; width: min(760px, 100%); }
+.sign canvas { display: block; width: 100%; aspect-ratio: 1180 / 290; cursor: pointer; }
+.sign figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); font: 400 12px var(--mono); letter-spacing: 0.08em; color: var(--mute); }
+.sign figcaption button { color: var(--cyan); font: inherit; letter-spacing: inherit; }
+.contact .ct-foot { margin-top: clamp(48px, 6vw, 90px); }
+
+@media (max-width: 760px) {
+  .ct-link a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 18px 6px; }
+  .ct-link small, .ct-link em { display: none; }
+  .ct-link b { grid-column: 1; grid-row: 1; font-size: 2.4rem; }
+  .ct-note { grid-column: 1; grid-row: 2; justify-self: start; }
+  .ct-icon { grid-column: 2; grid-row: 1 / span 2; }
+  .ct-copy { right: 66px; top: 32%; }
+  .ct-link:first-child .ct-note { margin-right: 0; }
+}
+
+/* Phones: wall notes stay put, and touching one scrolls the page as usual. */
+@media (hover: none) { .sticky { touch-action: auto !important; cursor: default; } }
+
+/* Phones: Copy button level with the mail icon. */
+@media (max-width: 760px) {
+  .ct-copy { top: 50%; }
+}
+
+/* Grocery cart: centre the + and − buttons. */
+.app .gr-cart .ln-item button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Grocery cart layout on phones. */
+@media (max-width: 720px) {
+  .app aside.gr-cart { flex-direction: column; flex-wrap: nowrap; padding: 16px; }
+  .app aside.gr-cart > small { display: block; }
+}

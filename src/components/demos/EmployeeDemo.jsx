@@ -6,16 +6,16 @@ const NAV = {
   Employee: ['Dashboard', 'My attendance', 'My leave'],
 }
 const START = [
-  { name: 'Abdul Hamid', dept: 'Engineering', role: 'Frontend Developer', in: true },
-  { name: 'Kaokab', dept: 'Human Resources', role: 'HR Executive', in: false },
-  { name: 'Kiryat', dept: 'Design', role: 'Product Designer', in: true },
+  { name: 'Adam', dept: 'Engineering', role: 'Frontend Developer', in: true },
+  { name: 'Sam', dept: 'Human Resources', role: 'HR Executive', in: false },
+  { name: 'Alisha', dept: 'Design', role: 'Product Designer', in: true },
 ]
 
 export default function EmployeeDemo() {
   const [role, setRole] = useState('Admin')
   const [view, setView] = useState('Dashboard')
   const [people, setPeople] = useState(START)
-  const [leaves, setLeaves] = useState([{ id: 1, who: 'Kaokab', days: 2, status: 'Pending' }])
+  const [leaves, setLeaves] = useState([{ id: 1, who: 'Alisha', days: 2, status: 'Pending' }])
   const [logs, setLogs] = useState(['Admin signed in'])
   const [checked, setChecked] = useState(false)
   const [form, setForm] = useState('')

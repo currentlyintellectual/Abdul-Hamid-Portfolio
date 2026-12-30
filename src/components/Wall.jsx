@@ -9,6 +9,9 @@ const STARTERS = [
 ]
 const tilt = (id) => ([...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 9) - 4
 
+// Only mouse users can drag notes. On phones a scrolling finger was pushing them off the wall.
+const canDrag = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
 export default function Wall() {
   const root = useRef(null)
   const board = useRef(null)
@@ -85,7 +88,7 @@ export default function Wall() {
             {all.map((n) => (
               <motion.figure
                 key={n.id} className={`sticky ${n.host ? 'host' : ''}`} style={{ background: COLORS[n.color] || COLORS[2] }}
-                layout drag dragConstraints={board} dragElastic={0.18} whileDrag={{ scale: 1.08, rotate: 0, zIndex: 5 }} whileHover={{ scale: 1.03 }}
+                layout={canDrag} drag={canDrag} dragConstraints={board} dragElastic={0.18} whileDrag={{ scale: 1.08, rotate: 0, zIndex: 5 }} whileHover={canDrag ? { scale: 1.03 } : undefined}
                 initial={{ opacity: 0, y: -90, scale: 1.3, rotate: 0 }} animate={{ opacity: 1, y: 0, scale: 1, rotate: tilt(n.id) }} exit={{ opacity: 0, scale: 0.6 }}
                 transition={{ type: 'spring', stiffness: 210, damping: 18 }} data-cursor="Drag"
               >

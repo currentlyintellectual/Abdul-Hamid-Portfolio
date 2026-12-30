@@ -3,7 +3,9 @@ export const profile = {
   role: 'Full Stack Developer',
   city: 'Pune, India',
   email: 'sabdulhamid322@gmail.com',
-  github: 'https://github.com/currentlyintellectual/Abdul-Hamid-Portfolio',
+  github: 'https://github.com/currentlyintellectual',
+  linkedin: 'https://www.linkedin.com/in/sayyed-abdulhamid-21126a380/',
+  instagram: '', // add your link when your account is back
 }
 
 export const sections = [
@@ -147,5 +149,5 @@ export const terminalText = {
   taskflow:
     'TaskFlow — a workspace platform with Spaces, Projects, Tasks, memberships and role-aware access. React + Firebase (Auth, Firestore, Security Rules), built for the free Spark plan.',
   experience: 'Full Stack Developer at Verraxis Technology · August 2026 — Present.',
-  contact: 'sabdulhamid322@gmail.com · github.com/currentlyintellectual/Abdul-Hamid-Portfolio',
+  contact: 'sabdulhamid322@gmail.com · linkedin.com/in/sayyed-abdulhamid-21126a380 · github.com/currentlyintellectual',
 }

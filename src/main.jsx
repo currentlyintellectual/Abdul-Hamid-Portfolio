@@ -5,6 +5,7 @@ import './styles/scenes.css'
 import './styles/work.css'
 import './styles/extras.css'
 import './styles/stage.css'
+import './styles/outro.css'
 import App from './App.jsx'
 
 createRoot(document.getElementById('root')).render(

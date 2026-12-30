@@ -134,7 +134,7 @@ export default function Clarity() {
     people: (
       <>
         <small>{can ? 'DIRECTORY' : 'MY PROFILE'}</small>
-        {(can ? [['Abdul Hamid', 'Engineering'], ['Kaokab', 'HR'], ['Kiryat', 'Design']] : [['You', 'Engineering']]).map(([n, d]) => (
+        {(can ? [['Sam', 'Engineering'], ['Adam', 'HR'], ['Alisha', 'Design']] : [['You', 'Engineering']]).map(([n, d]) => (
           <p key={n}><b>{n}</b><span>{d}</span></p>
         ))}
       </>
